@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@layer base {
+  a {
+    text-decoration: none;
+    display: inline-block;
+  }
+}
+
+@theme {
+  --breakpoint-bp: 500px;
+}
+
+@utility screen {
+  display: none;
+  padding: 2rem;
+  text-align: center;
+  @media screen and (max-width: 500px) {
+    padding: 1rem;
+  }
+}
+
+@utility active {
+  display: block;
+}
+
+@layer components {
+  .primary-btn {
+    @apply bg-[#e86a33] text-white border-none rounded-[10px] py-2.5 bp:py-3.75 px-5 bp:px-7.5 text-[1rem] bp:text-[1.1rem] transition-[background-color] duration-300 ease-[ease] hover:bg-[#d45b28];
+  }
+  .answer-btn {
+    @apply bg-[#f8f0e5] text-[#333] border-2 border-[#eadbc8] rounded-[10px] p-4 text-left cursor-pointer transition-all duration-300 ease-[ease] hover:bg-[#eadbc8] hover:border-[#dac0ae];
+  }
+  .answer-btn.correct {
+    @apply bg-[#e6fff0] border-[#a3f0c4] text-[#28a745];
+  }
+  .answer-btn.incorrect {
+    @apply bg-[#fff0f0] border-[#ffbdbd] text-[#dc3545];
+  }
+}
